@@ -469,6 +469,17 @@
     }
   },
   {
+    "id": "majora-todo-report",
+    "name": "Navi: weekly Majora To-Do report (Mon 05:15 London; lists open un-graduated items with age, whispers my live session, executes nothing; bead workspace-4fjwl)",
+    "trigger": { "kind": "cron", "expr": "15 5 * * 1", "tz": "Europe/London" },
+    "target": { "kind": "script", "bin": "zsh" },
+    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/majora-todo-report.mjs --whisper"] },
+    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 120 },
+    "enabled": true,
+    "tags": ["navi", "majora", "report"],
+    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/majora-todo-report.mjs --whisper"], "cwd": "{{ .chezmoi.homeDir }}/navi", "okExitCodes": [0, 10] }
+  },
+  {
     "id": "log-cap",
     "name": "Log cap (hourly: rotate boot-disk logs over 50 MB to .1.gz/.2.gz, truncate in place, workspace-dqw85)",
     "trigger": {
