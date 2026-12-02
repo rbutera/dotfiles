@@ -664,3 +664,11 @@ The weekly stale-bead triage ran as an ark-spawn session: capped at 30 min (exec
 
 ### Solution/Fix
 Job is now `kind: script` running `zsh -lc 'ark-thread notify Sweep --from bead-triage-weekly "<prompt>"'`, cron `30 4 * * 0` Europe/London. Sweep (resident Ark Thread, cwd ~/navi) was reopened. The job only delivers the prompt; Sweep runs the triage.
+
+## 2026-12-02 -- Widen in-process trial 11 to 18 jobs (workspace-0hcok)
+
+### Problem
+Next widen batch of the per-job in-process scheduler trial. 66/66 trial runs completed since 28 Nov.
+
+### Solution/Fix
+Added claude-transcript-archive, week-plan-daily, bind-mount-guard, alarm-gap-check, curator-vault-health-expedition, curator-vault-health-notes and tokenmaxx-health-guard to `inprocessJobs` in `dot_config/impulse/config.json.tmpl` (all script targets). Applied only `~/.config/impulse/config.json`, kickstarted com.rai.impulse-worker; sync logged 18/18 paused. Rollback: remove the 7 ids, apply, kickstart.
