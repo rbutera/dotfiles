@@ -600,3 +600,11 @@ navi-autopush.sh exited at "Repo is clean, nothing to do" before pushing, so a c
 
 ### Solution/Fix
 When clean, count `git rev-list --count @{u}..HEAD` (no upstream = treat as 0). Above 0: push via push_with_retry (same classification, non-ff-only rebase retry, result file). Zero: keep the exit and write an ok result (cause "clean"). push_with_retry moved above the clean check. Tests in ~/navi/tests/test_navi_autopush.mjs.
+
+## 2026-12-05 -- zprofile: asdf shims ahead of Homebrew (workspace-kyyrs)
+
+### Problem
+`zsh -lc` resolved Homebrew node 26.8.2 in ~/dev/lumiere, ignoring its .tool-versions (nodejs 24.16.0), because `export PATH=/opt/homebrew/bin:$PATH` in dot_zprofile.tmpl pushed Homebrew ahead of ~/.asdf/shims.
+
+### Solution/Fix
+Re-prepended `$HOME/.asdf/shims` straight after the Homebrew line in dot_zprofile.tmpl. Login shell in lumiere now gives v24.16.0; elsewhere the asdf global. Rollback: revert the commit, `chezmoi apply ~/.zprofile`.

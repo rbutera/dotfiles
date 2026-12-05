@@ -14,6 +14,8 @@ elif [[ -f /usr/local/bin/brew ]]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 export PATH=/opt/homebrew/bin:$PATH
+# asdf shims must beat Homebrew so .tool-versions pins (lumiere nodejs 24) hold in login shells
+export PATH="$HOME/.asdf/shims:$PATH"
 {{ else }}
 if [[ -f /home/linuxbrew/.linuxbrew/bin/brew ]]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
