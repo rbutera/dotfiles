@@ -2774,6 +2774,35 @@
     }
   },
   {
+    "id": "streaks-evening",
+    "name": "Navi: evening streak logging whisper (21:20 London daily: fill from data, ask only the gaps; no streaks logged 15 Nov-6 Dec, bead workspace-221jj)",
+    "trigger": { "kind": "cron", "expr": "20 21 * * *", "tz": "Europe/London" },
+    "target": { "kind": "script", "bin": "/bin/sh" },
+    "payload": {
+      "kind": "shell",
+      "cmd": "/bin/sh",
+      "args": [
+        "-c",
+        "ARK_WHISPER_TOKEN=\"$(cat {{ .chezmoi.homeDir }}/navi/state/whisper-token)\" exec {{ .chezmoi.homeDir }}/Library/pnpm/ark whisper message -w {{ .chezmoi.homeDir }}/navi --source streaks-evening \"$1\"",
+        "streaks",
+        "Streak prompt: log today's streaks (context.md principle 14). First fill from data without asking: meds from alarm taken events (~/navi/state/navi-alarms/events.jsonl), sleep and walk steps from Oura, MFP diary, gym from lift-log.md or a gym session, vape from Vape Quit.md. Log each with node ~/life/apps/streaks/streak.mjs log <id> hit|miss, then ask Rai ONLY the gaps in one easy batch (one short DM, or by voice if he's in voice). Never infer the no-porn streak: ask it plainly in the batch. Skip the asking (but still log what data proves) if he is mid-date, in a crisis or asleep; carry the gaps to tomorrow's batch. Commit ~/life after logging."
+      ]
+    },
+    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 60 },
+    "enabled": true,
+    "tags": ["navi", "streaks", "adhd-scaffolding", "nimbus"],
+    "inputs": {
+      "cmd": "/bin/sh",
+      "args": [
+          "-c",
+          "ARK_WHISPER_TOKEN=\"$(cat {{ .chezmoi.homeDir }}/navi/state/whisper-token)\" exec {{ .chezmoi.homeDir }}/Library/pnpm/ark whisper message -w {{ .chezmoi.homeDir }}/navi --source streaks-evening \"$1\"",
+          "streaks",
+          "Streak prompt: log today's streaks (context.md principle 14). First fill from data without asking: meds from alarm taken events (~/navi/state/navi-alarms/events.jsonl), sleep and walk steps from Oura, MFP diary, gym from lift-log.md or a gym session, vape from Vape Quit.md. Log each with node ~/life/apps/streaks/streak.mjs log <id> hit|miss, then ask Rai ONLY the gaps in one easy batch (one short DM, or by voice if he's in voice). Never infer the no-porn streak: ask it plainly in the batch. Skip the asking (but still log what data proves) if he is mid-date, in a crisis or asleep; carry the gaps to tomorrow's batch. Commit ~/life after logging."
+      ],
+      "cwd": "{{ .chezmoi.homeDir }}"
+    }
+  },
+  {
     "id": "life-loop-daily",
     "name": "Navi: Life Systems daily loop whisper (08:30 London daily; moves each Navi branch's next action one step, asks questions as they come up; bead workspace-0u1uh)",
     "trigger": {
