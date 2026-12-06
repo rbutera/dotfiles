@@ -3,7 +3,7 @@
   "timezone": "Europe/London",
 {{- if eq .chezmoi.hostname "nimbus" }}
   "scheduler": "shadow",
-  "inprocessJobs": ["log-cap", "disk-headroom-measure", "recipe-register-build", "premise-register-build", "majora-todo-feed", "tft-data-refresh", "hatchet-session-prune", "stale-bead-detector-weekly", "qmd-repack-weekly", "stewardship-emit", "crossing-health-guard", "claude-transcript-archive", "week-plan-daily", "bind-mount-guard", "alarm-gap-check", "curator-vault-health-expedition", "curator-vault-health-notes", "tokenmaxx-health-guard"],
+  "inprocessJobs": ["log-cap", "disk-headroom-measure", "recipe-register-build", "premise-register-build", "majora-todo-feed", "tft-data-refresh", "hatchet-session-prune", "stale-bead-detector-weekly", "qmd-repack-weekly", "stewardship-emit", "crossing-health-guard", "claude-transcript-archive", "week-plan-daily", "bind-mount-guard", "alarm-gap-check", "curator-vault-health-expedition", "curator-vault-health-notes", "curator-vault-triage-expedition", "curator-vault-triage-notes", "tokenmaxx-health-guard"],
 {{- else }}
   "scheduler": "hatchet",
 {{- end }}

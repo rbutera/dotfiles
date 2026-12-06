@@ -3222,6 +3222,68 @@
     }
   },
   {
+    "id": "curator-vault-triage-expedition",
+    "name": "Curator vault-triage (expedition vault); moved from launchd com.rai.curator-vault-triage-expedition per Rule 65 [workspace-ud7w0]",
+    "trigger": {
+      "kind": "cron",
+      "expr": "10 5 * * *",
+      "tz": "Europe/London"
+    },
+    "target": {
+      "kind": "script",
+      "bin": "zsh"
+    },
+    "payload": {
+      "kind": "shell",
+      "cmd": "zsh",
+      "args": ["-lc", "exec zsh {{ .chezmoi.homeDir }}/navi/curator/run-curator.sh vault-triage expedition >> {{ .chezmoi.homeDir }}/.logs/curator/launchd-vault-triage-expedition.log 2>&1"]
+    },
+    "policy": {
+      "maxConcurrent": 1,
+      "quotaAware": false,
+      "dedupe": "skip-if-running",
+      "timeout": 3600
+    },
+    "enabled": true,
+    "tags": ["navi", "curator", "nimbus"],
+    "inputs": {
+      "cmd": "zsh",
+      "args": ["-lc", "exec zsh {{ .chezmoi.homeDir }}/navi/curator/run-curator.sh vault-triage expedition >> {{ .chezmoi.homeDir }}/.logs/curator/launchd-vault-triage-expedition.log 2>&1"],
+      "cwd": "{{ .chezmoi.homeDir }}/navi/curator"
+    }
+  },
+  {
+    "id": "curator-vault-triage-notes",
+    "name": "Curator vault-triage (notes vault); moved from launchd com.rai.curator-vault-triage-notes per Rule 65 [workspace-ud7w0]",
+    "trigger": {
+      "kind": "cron",
+      "expr": "40 5 * * *",
+      "tz": "Europe/London"
+    },
+    "target": {
+      "kind": "script",
+      "bin": "zsh"
+    },
+    "payload": {
+      "kind": "shell",
+      "cmd": "zsh",
+      "args": ["-lc", "exec zsh {{ .chezmoi.homeDir }}/navi/curator/run-curator.sh vault-triage notes >> {{ .chezmoi.homeDir }}/.logs/curator/launchd-vault-triage-notes.log 2>&1"]
+    },
+    "policy": {
+      "maxConcurrent": 1,
+      "quotaAware": false,
+      "dedupe": "skip-if-running",
+      "timeout": 3600
+    },
+    "enabled": true,
+    "tags": ["navi", "curator", "nimbus"],
+    "inputs": {
+      "cmd": "zsh",
+      "args": ["-lc", "exec zsh {{ .chezmoi.homeDir }}/navi/curator/run-curator.sh vault-triage notes >> {{ .chezmoi.homeDir }}/.logs/curator/launchd-vault-triage-notes.log 2>&1"],
+      "cwd": "{{ .chezmoi.homeDir }}/navi/curator"
+    }
+  },
+  {
     "id": "e8n-db-dump",
     "name": "e8n Postgres dump (nightly 02:45: pipeline, dispatch, nocodb_meta to ~/backups/postgres, retention 14, before Backblaze 03:00, workspace-bu9ur)",
     "trigger": {

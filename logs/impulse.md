@@ -672,3 +672,11 @@ Next widen batch of the per-job in-process scheduler trial. 66/66 trial runs com
 
 ### Solution/Fix
 Added claude-transcript-archive, week-plan-daily, bind-mount-guard, alarm-gap-check, curator-vault-health-expedition, curator-vault-health-notes and tokenmaxx-health-guard to `inprocessJobs` in `dot_config/impulse/config.json.tmpl` (all script targets). Applied only `~/.config/impulse/config.json`, kickstarted com.rai.impulse-worker; sync logged 18/18 paused. Rollback: remove the 7 ids, apply, kickstart.
+
+## 2026-12-06 -- Curator vault-triage family registered in Impulse (workspace-ud7w0, stage 2)
+
+### Problem
+Rule 65: curator launchd units are a second scheduler. Stage 1 (vault-health) verified green on its first in-process fire (Sun 6 Dec 07:10/07:40, scheduler_run completed rows, one log entry each).
+
+### Solution/Fix
+Added curator-vault-triage-expedition (`10 5 * * *`) and curator-vault-triage-notes (`40 5 * * *`), cron only, Europe/London, same shape as the vault-health entries, to `dot_config/impulse/jobs.json.tmpl`, and both ids to `inprocessJobs` in `config.json.tmpl`. Applied both files, kickstarted com.rai.impulse-worker; sync logged 20/20 paused in Hatchet and inprocess cursors exist. launchd units deliberately NOT retired: no in-process fire proven yet, first real fire is Mon 7 Dec 05:10 London. The curator's per-vault lock prevents a double run meanwhile. Rollback: remove the 2 ids from inprocessJobs, apply, kickstart.
