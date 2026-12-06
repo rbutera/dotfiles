@@ -3127,6 +3127,48 @@
     }
   },
   {
+    "id": "moneta-weekly",
+    "name": "Navi: Moneta weekly money update (Sundays 15:30 London; reopens and notifies the Moneta Ark Thread; report to Navi by 17:00) [workspace-hghep]",
+    "trigger": {
+      "kind": "cron",
+      "expr": "30 15 * * 0",
+      "tz": "Europe/London"
+    },
+    "target": {
+      "kind": "script",
+      "bin": "zsh"
+    },
+    "payload": {
+      "kind": "shell",
+      "cmd": "zsh",
+      "args": [
+        "-lc",
+        "ark-thread reopen Moneta >/dev/null 2>&1; sleep 25; ark-thread notify Moneta --from moneta-weekly \"Moneta: weekly money update (Impulse job moneta-weekly, Sunday 15:30 London). Pull Barclays through Rai Chrome, read the latest Revolut export (ask Navi to request one if none since last week), take the Claude usage reading per account, refresh the top three sections of ~/notes/Money.md (next step, what he has, what is due in the next 14 days), and report three plain sentences plus the one next step to Navi by 17:00 (before his 18:00 weekly review). Never move money, cancel, pay or contact anyone without Rai yes. Never print a secret value; no set -x.\""
+      ]
+    },
+    "policy": {
+      "maxConcurrent": 1,
+      "quotaAware": false,
+      "dedupe": "skip-if-running",
+      "timeout": 120
+    },
+    "enabled": true,
+    "tags": [
+      "navi",
+      "money",
+      "adhd-scaffolding",
+      "nimbus"
+    ],
+    "inputs": {
+      "cmd": "zsh",
+      "args": [
+        "-lc",
+        "ark-thread reopen Moneta >/dev/null 2>&1; sleep 25; ark-thread notify Moneta --from moneta-weekly \"Moneta: weekly money update (Impulse job moneta-weekly, Sunday 15:30 London). Pull Barclays through Rai Chrome, read the latest Revolut export (ask Navi to request one if none since last week), take the Claude usage reading per account, refresh the top three sections of ~/notes/Money.md (next step, what he has, what is due in the next 14 days), and report three plain sentences plus the one next step to Navi by 17:00 (before his 18:00 weekly review). Never move money, cancel, pay or contact anyone without Rai yes. Never print a secret value; no set -x.\""
+      ],
+      "cwd": "{{ .chezmoi.homeDir }}/navi"
+    }
+  },
+  {
     "id": "stale-bead-detector-weekly",
     "name": "Navi: weekly read-only stale-bead detector (Sundays 04:20 London; writes dated report to ~/dev/expedition/projects/35-autopilot/stale-beads-report-YYYY-MM-DD.md, never mutates beads) [workspace-lz6j3]",
     "trigger": {
