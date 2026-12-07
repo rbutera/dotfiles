@@ -53,3 +53,9 @@
   # ark.json.tmpl. Takes effect on the NEXT ark session start / `ark restart`.
   # Valid values: low, medium, high, xhigh, max.
   main_effort = "high"
+  # Navi's own main-session model + effort (Rai, Discord 7 Dec 2026 12:56: "set yours and
+  # malfoy's default models to fable 5.2 please with medium reasoning (keep default
+  # subagent model as opus 5.5)"). Tilly stays on main_model. Switch back to Opus when
+  # the Opus 5.5 successor ships (watcher: Impulse job opus-successor-watch).
+  navi_model = "claude-fable-5-2"
+  navi_effort = "medium"

@@ -2,7 +2,9 @@
 # Modify script for ~/.claude/settings.json
 # Merges managed base config into existing settings.
 # Managed: cleanupPeriodDays, skillListingBudgetFraction, teammateMode, enabledPlugins,
-#          permissions.defaultMode, model, outputStyle, env.ENABLE_TOOL_SEARCH
+#          permissions.defaultMode, model, outputStyle, env.ENABLE_TOOL_SEARCH,
+#          env.CLAUDE_CODE_SUBAGENT_MODEL (Rai, Discord 7 Dec 2026: main agents on Fable 5.2,
+#          "keep default subagent model as opus 5.5")
 #
 # outputStyle is managed as of 2026-08-11, pinned to `rai-base` (the machine-wide
 # default conversational/ADHD-aware style in ~/.claude/output-styles/). Per-agent
@@ -117,7 +119,7 @@ echo "$current" | jq --argjson base "$base" --arg notif "$notif_channel" --argjs
   .showThinkingSummaries = $base.showThinkingSummaries |
   .viewMode = $base.viewMode |
   .env = (((.env // {}) | with_entries(select(.key == "ANTHROPIC_BASE_URL" or .key == "_CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL")))
-          + {"ENABLE_TOOL_SEARCH": "true"}) |
+          + {"ENABLE_TOOL_SEARCH": "true", "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5"}) |
   .enabledPlugins = ((.enabledPlugins // {}) * $base.enabledPlugins |
     del(.["plugin-dev@claude-plugins-official"],
         .["mcp-server-dev@claude-plugins-official"],

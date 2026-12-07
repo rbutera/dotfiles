@@ -35,9 +35,9 @@
     "--disallowedTools",
     "AskUserQuestion",
     "--effort",
-    {{ .agents.main_effort | quote }}
+    {{ .agents.navi_effort | quote }}
   ],
-  "model": {{ .agents.main_model | quote }},
+  "model": {{ .agents.navi_model | quote }},
   "sensors": {
     "contextPressure": {
       "budgets": {
@@ -99,7 +99,8 @@
       {
         "path": "workspace/memory/carry-forward.md",
         "when": "if-exists",
-        "label": "carry-forward notes (event-triggered notes to future me)"
+        "label": "carry-forward notes (event-triggered notes to future me)",
+        "dropHeadings": ["Done"]
       },
       {
         "path": "workspace/MEMORY.md",
