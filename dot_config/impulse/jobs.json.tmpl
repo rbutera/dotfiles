@@ -3003,6 +3003,37 @@
     }
   },
   {
+    "id": "chronicler-summary-backfill",
+    "name": "Navi: Chronicler summary backfill, oldest 2 missing or stale weeks, 60 min budget (Monday 06:30, after the weekly summary, workspace-yh4kv)",
+    "trigger": {
+      "kind": "cron",
+      "expr": "30 6 * * 1",
+      "tz": "Europe/London"
+    },
+    "target": {
+      "kind": "script",
+      "bin": "/bin/sh"
+    },
+    "payload": {
+      "kind": "shell",
+      "cmd": "/bin/sh",
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- summary-backfill --agent navi --max 2 --budget-min 60"]
+    },
+    "policy": {
+      "maxConcurrent": 1,
+      "quotaAware": false,
+      "dedupe": "skip-if-running",
+      "timeout": 5400
+    },
+    "enabled": false,
+    "tags": ["navi", "chronicler", "nimbus"],
+    "inputs": {
+      "cmd": "/bin/sh",
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- summary-backfill --agent navi --max 2 --budget-min 60"],
+      "cwd": "{{ .chezmoi.homeDir }}/dev/lumiere"
+    }
+  },
+  {
     "id": "chronicler-love-dossier-weekly",
     "name": "Navi: Chronicler love topic dossier refresh (Monday 04:15, workspace-gy2mk)",
     "trigger": {

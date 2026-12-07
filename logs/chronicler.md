@@ -33,3 +33,12 @@ The `dot_chronicler.json.tmpl` template referenced `navi.md` at `~/navi/agents/n
 ### Solution
 
 Added a dedicated `$naviAgentFile` variable pointing to the correct path and updated both `$agentSummaryContextFiles` and `$summaryContextFiles` lists to use it instead of `joinPath $pluginRoot "agents" "navi.md"`.
+
+## 2026-12-07 -- Summary backfill job and qmd ignores (workspace-yh4kv)
+
+### Problem
+Chronicler summary gaps never closed on their own, and the qmd `chronicler` collection indexed day digests and the legacy summary ranges that `summaries-canonicalise` moves to `summaries/legacy/`, so recall saw duplicate accounts of the same week.
+
+### Solution/Fix
+- `dot_config/impulse/jobs.json.tmpl`: new job `chronicler-summary-backfill` after `chronicler-weekly-summary`, cron `30 6 * * 1` Europe/London, `summary-backfill --agent navi --max 2 --budget-min 60`, added with `enabled: false` (Hatchet registers jobs after an impulse-worker restart; flip it on deliberately, it costs LLM quota).
+- `dot_config/qmd/index.yml`: chronicler collection ignores `summaries/legacy/**` and `summaries/day-digests/**`. Applied that file only and ran `qmd update` (no re-embed): chronicler files 525 -> 370.
