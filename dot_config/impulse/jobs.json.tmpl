@@ -2803,6 +2803,31 @@
     }
   },
   {
+    "id": "opus-successor-watch",
+    "name": "Navi: Opus successor watcher (09:30 London daily; detects an Opus newer than claude-opus-5-5 and whispers Navi; exit 10 = found = normal; bead workspace-mrjez)",
+    "trigger": { "kind": "cron", "expr": "30 9 * * *", "tz": "Europe/London" },
+    "target": { "kind": "script", "bin": "/bin/sh" },
+    "payload": {
+      "kind": "shell",
+      "cmd": "/bin/sh",
+      "args": [
+        "-c",
+        "export PATH=/opt/homebrew/bin:$PATH; node {{ .chezmoi.homeDir }}/navi/bin/opus-successor-check.mjs; rc=$?; if [ $rc -eq 10 ]; then exit 0; fi; exit $rc"
+      ]
+    },
+    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 120 },
+    "enabled": true,
+    "tags": ["navi", "model-watch", "nimbus"],
+    "inputs": {
+      "cmd": "/bin/sh",
+      "args": [
+          "-c",
+          "export PATH=/opt/homebrew/bin:$PATH; node {{ .chezmoi.homeDir }}/navi/bin/opus-successor-check.mjs; rc=$?; if [ $rc -eq 10 ]; then exit 0; fi; exit $rc"
+      ],
+      "cwd": "{{ .chezmoi.homeDir }}"
+    }
+  },
+  {
     "id": "life-loop-daily",
     "name": "Navi: Life Systems daily loop whisper (08:30 London daily; moves each Navi branch's next action one step, asks questions as they come up; bead workspace-0u1uh)",
     "trigger": {
