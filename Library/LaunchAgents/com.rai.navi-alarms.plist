@@ -11,6 +11,11 @@
     <string>/opt/homebrew/bin/node</string>
     <string>/Users/rai/dev/lumiere/apps/navi-alarms/src/main.ts</string>
   </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>NAVI_ALARMS_WATCH_SAY</key>
+    <string>1</string>
+  </dict>
   <key>WorkingDirectory</key>
   <string>/Users/rai/dev/lumiere/apps/navi-alarms</string>
   <key>RunAtLoad</key>
