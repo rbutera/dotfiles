@@ -680,3 +680,11 @@ Rule 65: curator launchd units are a second scheduler. Stage 1 (vault-health) ve
 
 ### Solution/Fix
 Added curator-vault-triage-expedition (`10 5 * * *`) and curator-vault-triage-notes (`40 5 * * *`), cron only, Europe/London, same shape as the vault-health entries, to `dot_config/impulse/jobs.json.tmpl`, and both ids to `inprocessJobs` in `config.json.tmpl`. Applied both files, kickstarted com.rai.impulse-worker; sync logged 20/20 paused in Hatchet and inprocess cursors exist. launchd units deliberately NOT retired: no in-process fire proven yet, first real fire is Mon 7 Dec 05:10 London. The curator's per-vault lock prevents a double run meanwhile. Rollback: remove the 2 ids from inprocessJobs, apply, kickstart.
+
+## 2026-12-08 -- Curator distill-and-weave family registered in Impulse (workspace-ud7w0, stage 3)
+
+### Problem
+Rule 65: curator launchd units are a second scheduler. Stage 2 (vault-triage) verified green on its first in-process fire (Tue 8 Dec 05:10/05:40, scheduler_run completed, one log line each, zero Hatchet rows).
+
+### Solution/Fix
+Added curator-distill-and-weave-expedition (`10 4 * * *`) and curator-distill-and-weave-notes (`40 4 * * *`), cron, Europe/London, same shape as vault-triage, to `dot_config/impulse/jobs.json.tmpl`, and both ids to `inprocessJobs` in `config.json.tmpl`. Applied both files, kickstarted com.rai.impulse-worker; sync logged 31/31 confirmed paused (paused 2). launchd units deliberately NOT retired: no in-process fire proven yet and the job path has no run-now; first real fire is Wed 9 Dec 04:10 London. The curator's per-vault lock makes the Impulse :00 run win and the launchd :05 run skip. Rollback: remove the 2 ids from inprocessJobs, apply, kickstart.

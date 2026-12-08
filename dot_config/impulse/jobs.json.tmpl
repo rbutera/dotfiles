@@ -3411,6 +3411,68 @@
     }
   },
   {
+    "id": "curator-distill-and-weave-expedition",
+    "name": "Curator distill-and-weave (expedition vault); moved from launchd com.rai.curator-distill-and-weave-expedition per Rule 65 [workspace-ud7w0]",
+    "trigger": {
+      "kind": "cron",
+      "expr": "10 4 * * *",
+      "tz": "Europe/London"
+    },
+    "target": {
+      "kind": "script",
+      "bin": "zsh"
+    },
+    "payload": {
+      "kind": "shell",
+      "cmd": "zsh",
+      "args": ["-lc", "exec zsh {{ .chezmoi.homeDir }}/navi/curator/run-curator.sh distill-and-weave expedition >> {{ .chezmoi.homeDir }}/.logs/curator/launchd-distill-and-weave-expedition.log 2>&1"]
+    },
+    "policy": {
+      "maxConcurrent": 1,
+      "quotaAware": false,
+      "dedupe": "skip-if-running",
+      "timeout": 3600
+    },
+    "enabled": true,
+    "tags": ["navi", "curator", "nimbus"],
+    "inputs": {
+      "cmd": "zsh",
+      "args": ["-lc", "exec zsh {{ .chezmoi.homeDir }}/navi/curator/run-curator.sh distill-and-weave expedition >> {{ .chezmoi.homeDir }}/.logs/curator/launchd-distill-and-weave-expedition.log 2>&1"],
+      "cwd": "{{ .chezmoi.homeDir }}/navi/curator"
+    }
+  },
+  {
+    "id": "curator-distill-and-weave-notes",
+    "name": "Curator distill-and-weave (notes vault); moved from launchd com.rai.curator-distill-and-weave-notes per Rule 65 [workspace-ud7w0]",
+    "trigger": {
+      "kind": "cron",
+      "expr": "40 4 * * *",
+      "tz": "Europe/London"
+    },
+    "target": {
+      "kind": "script",
+      "bin": "zsh"
+    },
+    "payload": {
+      "kind": "shell",
+      "cmd": "zsh",
+      "args": ["-lc", "exec zsh {{ .chezmoi.homeDir }}/navi/curator/run-curator.sh distill-and-weave notes >> {{ .chezmoi.homeDir }}/.logs/curator/launchd-distill-and-weave-notes.log 2>&1"]
+    },
+    "policy": {
+      "maxConcurrent": 1,
+      "quotaAware": false,
+      "dedupe": "skip-if-running",
+      "timeout": 3600
+    },
+    "enabled": true,
+    "tags": ["navi", "curator", "nimbus"],
+    "inputs": {
+      "cmd": "zsh",
+      "args": ["-lc", "exec zsh {{ .chezmoi.homeDir }}/navi/curator/run-curator.sh distill-and-weave notes >> {{ .chezmoi.homeDir }}/.logs/curator/launchd-distill-and-weave-notes.log 2>&1"],
+      "cwd": "{{ .chezmoi.homeDir }}/navi/curator"
+    }
+  },
+  {
     "id": "e8n-db-dump",
     "name": "e8n Postgres dump (nightly 02:45: pipeline, dispatch, nocodb_meta to ~/backups/postgres, retention 14, before Backblaze 03:00, workspace-bu9ur)",
     "trigger": {
