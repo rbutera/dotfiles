@@ -1,5 +1,13 @@
 # chronicler config changes log
 
+## 2026-12-09 -- summary-backfill job bypasses nx (workspace-u0m4r)
+
+### Problem
+A run of `chronicler-summary-backfill` exited 1 after the chronicler itself succeeded, because nx printed "DB transaction operation error: FOREIGN KEY constraint failed" on its way out. The same nx error is in the impulse worker stderr log after narrate and chronicler runs; the nx workspace-data DB passes integrity_check and foreign_key_check.
+
+### Solution/Fix
+`chronicler-summary-backfill` (`dot_config/impulse/jobs.json.tmpl`, both `payload.args` and `inputs.args`) now runs the nx target's own command directly: `cd apps/chronicler && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summary-backfill ...`. Cron and timezone unchanged. Needs an impulse-worker restart to be read.
+
 ## 2026-11-18 -- Weekly refresh of stale topic dossiers
 
 ### Problem

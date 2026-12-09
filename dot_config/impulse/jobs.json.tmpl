@@ -3042,7 +3042,7 @@
     "payload": {
       "kind": "shell",
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- summary-backfill --agent navi --max 2 --budget-min 60"]
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summary-backfill --agent navi --max 2 --budget-min 60"]
     },
     "policy": {
       "maxConcurrent": 1,
@@ -3054,7 +3054,7 @@
     "tags": ["navi", "chronicler", "nimbus"],
     "inputs": {
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- summary-backfill --agent navi --max 2 --budget-min 60"],
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summary-backfill --agent navi --max 2 --budget-min 60"],
       "cwd": "{{ .chezmoi.homeDir }}/dev/lumiere"
     }
   },
