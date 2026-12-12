@@ -3011,7 +3011,7 @@
     "payload": {
       "kind": "shell",
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && END=$(date -v-1d +%Y-%m-%d) && START=$(date -v-7d +%Y-%m-%d) && ./node_modules/.bin/nx run chronicler:dev -- summarize --agent navi --from $START --to $END"]
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && END=$(date -v-1d +%Y-%m-%d) && START=$(date -v-7d +%Y-%m-%d) && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summarize --agent navi --from $START --to $END"]
     },
     "policy": {
       "maxConcurrent": 1,
@@ -3023,7 +3023,7 @@
     "tags": ["navi", "chronicler", "nimbus"],
     "inputs": {
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && END=$(date -v-1d +%Y-%m-%d) && START=$(date -v-7d +%Y-%m-%d) && ./node_modules/.bin/nx run chronicler:dev -- summarize --agent navi --from $START --to $END"],
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && END=$(date -v-1d +%Y-%m-%d) && START=$(date -v-7d +%Y-%m-%d) && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summarize --agent navi --from $START --to $END"],
       "cwd": "{{ .chezmoi.homeDir }}/dev/lumiere"
     }
   },
@@ -3073,7 +3073,7 @@
     "payload": {
       "kind": "shell",
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- topic-dossier love --agent navi"]
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts topic-dossier love --agent navi"]
     },
     "policy": {
       "maxConcurrent": 1,
@@ -3085,7 +3085,7 @@
     "tags": ["navi", "chronicler", "nimbus"],
     "inputs": {
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- topic-dossier love --agent navi"],
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts topic-dossier love --agent navi"],
       "cwd": "{{ .chezmoi.homeDir }}/dev/lumiere"
     }
   },
@@ -3104,7 +3104,7 @@
     "payload": {
       "kind": "shell",
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- summary-coverage --agent navi && PREV=$(date -v1d -v-1m +%Y-%m) && ./node_modules/.bin/nx run chronicler:dev -- summarize --agent navi --monthly $PREV && ./node_modules/.bin/nx run chronicler:dev -- summary-coverage --agent navi"]
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summary-coverage --agent navi && PREV=$(date -v1d -v-1m +%Y-%m) && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summarize --agent navi --monthly $PREV && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summary-coverage --agent navi"]
     },
     "policy": {
       "maxConcurrent": 1,
@@ -3116,7 +3116,7 @@
     "tags": ["navi", "chronicler", "nimbus"],
     "inputs": {
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- summary-coverage --agent navi && PREV=$(date -v1d -v-1m +%Y-%m) && ./node_modules/.bin/nx run chronicler:dev -- summarize --agent navi --monthly $PREV && ./node_modules/.bin/nx run chronicler:dev -- summary-coverage --agent navi"],
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summary-coverage --agent navi && PREV=$(date -v1d -v-1m +%Y-%m) && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summarize --agent navi --monthly $PREV && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts summary-coverage --agent navi"],
       "cwd": "{{ .chezmoi.homeDir }}/dev/lumiere"
     }
   },
@@ -3135,7 +3135,7 @@
     "payload": {
       "kind": "shell",
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- topic-refresh --agent navi --max 3 --time-budget-minutes 60"]
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts topic-refresh --agent navi --max 3 --time-budget-minutes 60"]
     },
     "policy": {
       "maxConcurrent": 1,
@@ -3147,7 +3147,7 @@
     "tags": ["navi", "chronicler", "nimbus"],
     "inputs": {
       "cmd": "/bin/sh",
-      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere && ./node_modules/.bin/nx run chronicler:dev -- topic-refresh --agent navi --max 3 --time-budget-minutes 60"],
+      "args": ["-c", "export PATH={{ .chezmoi.homeDir }}/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin; cd {{ .chezmoi.homeDir }}/dev/lumiere/apps/chronicler && NODE_OPTIONS=--conditions=lumiere-source ./node_modules/.bin/tsx src/main.ts topic-refresh --agent navi --max 3 --time-budget-minutes 60"],
       "cwd": "{{ .chezmoi.homeDir }}/dev/lumiere"
     }
   },
