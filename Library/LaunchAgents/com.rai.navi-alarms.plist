@@ -15,6 +15,9 @@
   <dict>
     <key>NAVI_ALARMS_WATCH_SAY</key>
     <string>1</string>
+    <!-- Index 01 ring router, dry: no NAVI_ALARMS_RING_LIVE yet (docs/ring.md go-live stage 3, bead workspace-tpkm4). -->
+    <key>NAVI_ALARMS_RING</key>
+    <string>1</string>
   </dict>
   <key>WorkingDirectory</key>
   <string>/Users/rai/dev/lumiere/apps/navi-alarms</string>

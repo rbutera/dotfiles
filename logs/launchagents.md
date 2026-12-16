@@ -150,3 +150,12 @@ Changelog for chezmoi-managed macOS LaunchAgents.
 - Mechanism: added host group `always_on = ["kinto"]` to `.chezmoidata.toml`, and guarded the plist in `.chezmoiignore` with `{{ if not (has .chezmoi.hostname .host_groups.always_on) }}` so it is ignored on every host except kinto.
 - Reuse `always_on` for future kinto-only launchagents (worktree-janitor, cockpit, discord daemons) when they get chezmoi-ified.
 - The plist stays INERT until armed: `chezmoi apply ~/Library/LaunchAgents/io.focused.nightly-health.plist && launchctl load <same>`.
+
+## 2026-12-16 -- navi-alarms: ring router on, dry (NAVI_ALARMS_RING=1)
+
+### Problem
+Rai's Index 01 ring arrived; the ring router in navi-alarms (lumiere docs/ring.md) was dark behind NAVI_ALARMS_RING.
+
+### Solution/Fix
+Added `NAVI_ALARMS_RING=1` to `com.rai.navi-alarms.plist` EnvironmentVariables. No `NAVI_ALARMS_RING_LIVE`, so every
+delivery is a dry run (go-live stage 3). Back out: remove the key, `chezmoi apply` the plist, kickstart the job. Bead workspace-tpkm4.
