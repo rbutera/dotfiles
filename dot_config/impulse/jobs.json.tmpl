@@ -440,7 +440,7 @@
   },
   {
     "id": "majora-todo-feed",
-    "name": "Majora To-Do feed (daily dry-run plan: gate open items, graduation needs flag file, workspace-4fjwl)",
+    "name": "Majora To-Do feed (daily: gate open items, --graduate files beads only when todo-feed.json graduate:true, workspace-4fjwl)",
     "trigger": {
       "kind": "cron",
       "expr": "40 4 * * *",
@@ -453,7 +453,7 @@
     "payload": {
       "kind": "shell",
       "cmd": "node",
-      "args": ["{{ .chezmoi.homeDir }}/navi/bin/majora-todo-feed.mjs"]
+      "args": ["{{ .chezmoi.homeDir }}/navi/bin/majora-todo-feed.mjs", "--graduate"]
     },
     "policy": {
       "maxConcurrent": 1,
@@ -464,7 +464,7 @@
     "tags": ["majora", "nimbus"],
     "inputs": {
       "cmd": "node",
-      "args": ["{{ .chezmoi.homeDir }}/navi/bin/majora-todo-feed.mjs"],
+      "args": ["{{ .chezmoi.homeDir }}/navi/bin/majora-todo-feed.mjs", "--graduate"],
       "cwd": "{{ .chezmoi.homeDir }}/navi"
     }
   },
