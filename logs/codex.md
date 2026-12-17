@@ -363,3 +363,11 @@ The 2026-07-07 "faithful Sonnet-low relay" (`model: sonnet`, `effort: low`, tool
 
 ### Trade-off accepted
 Loses the strict "uncontaminated independent read" the relay aimed for; regains an actually-working Codex second opinion. Rai's call. Agent-definition changes take effect in new Claude Code sessions.
+
+## 2026-12-17 -- Default model gpt-6-astra -> gpt-6.3-astra
+
+### Problem
+Rai asked by voice for the default Codex model to be "6.3 Astra". `codex debug models` (0.177.4) lists the slug `gpt-6.3-astra` (display "GPT-6.3-Astra").
+
+### Solution/Fix
+`dot_codex/modify_private_config.toml` BASE `model` changed to `gpt-6.3-astra`. Applied with `chezmoi apply ~/.codex/config.toml` on nimbus and latios.

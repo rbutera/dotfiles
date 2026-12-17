@@ -27,7 +27,7 @@ except ModuleNotFoundError:
 # ── Base config: fields we want on all machines ──────────────────────────────
 BASE = {
     "personality": "pragmatic",
-    "model": "gpt-6-astra",
+    "model": "gpt-6.3-astra",
     "model_reasoning_effort": "medium",
     "model_reasoning_summary": "auto",
     "approval_policy": "never",
