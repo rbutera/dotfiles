@@ -8,6 +8,9 @@
   <string>com.rai.navi-alarms</string>
   <key>ProgramArguments</key>
   <array>
+    <string>/Users/rai/.config/ark/host-guard.sh</string>
+    <string>--agent</string>
+    <string>infra</string>
     <string>/opt/homebrew/bin/node</string>
     <string>/Users/rai/dev/lumiere/apps/navi-alarms/src/main.ts</string>
   </array>
