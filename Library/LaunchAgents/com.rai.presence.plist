@@ -6,6 +6,9 @@
   <string>com.rai.presence</string>
   <key>ProgramArguments</key>
   <array>
+    <string>/Users/rai/.config/ark/host-guard.sh</string>
+    <string>--agent</string>
+    <string>infra</string>
     <string>/opt/homebrew/bin/node</string>
     <string>/Users/rai/navi/bin/presence-server.mjs</string>
   </array>
