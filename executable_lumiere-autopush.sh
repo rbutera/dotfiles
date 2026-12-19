@@ -5,7 +5,8 @@
 #   - lumiere is a shared multi-agent repo, so this NEVER runs git add / commit
 #     and never touches the working tree or index of dirty files.
 #   - only acts on branch `develop`; any other branch is a logged skip.
-#   - behind origin: `pull --rebase` only when no tracked file is modified;
+#   - 0 ahead + clean + behind: `merge --ff-only origin/develop`; dirty: log only.
+#   - ahead and behind origin: `pull --rebase` only when no tracked file is modified;
 #     if tracked files are dirty it logs and skips (never --autostash).
 #   - rebase conflict: `rebase --abort`, log, exit 1.
 #   - pre-push hook (typecheck) failure: log, exit 1, and do not retry the same
@@ -16,7 +17,7 @@ set -uo pipefail
 
 REPO="${LUMIERE_AUTOPUSH_REPO:-$HOME/dev/lumiere}"
 BRANCH_WANTED="develop"
-STATE_DIR="$HOME/.local/state/lumiere-autopush"
+STATE_DIR="${LUMIERE_AUTOPUSH_STATE:-$HOME/.local/state/lumiere-autopush}"
 LOCK="$STATE_DIR/lock"
 FAILED_SHA_FILE="$STATE_DIR/hook-failed-sha"
 DRY=0
@@ -60,7 +61,24 @@ read -r BEHIND AHEAD < <(git rev-list --left-right --count "origin/$BRANCH_WANTE
 log "develop is $AHEAD ahead, $BEHIND behind origin/develop (dry-run=$DRY)"
 
 if [ "$AHEAD" -eq 0 ]; then
-  log "nothing to push"; exit 0
+  # Not ahead: nothing to push, but a clean tree that has fallen behind is
+  # fast-forwarded (bead workspace-2k5lj) so jobs running from this tree are not stale.
+  # --ff-only only: never reset/stash/checkout--/clean, never a real merge.
+  if [ "$BEHIND" -eq 0 ]; then
+    log "up to date, nothing to push"; exit 0
+  fi
+  DIRTY_COUNT="$(git status --porcelain --untracked-files=no | wc -l | tr -d ' ')"
+  if [ "$DIRTY_COUNT" -gt 0 ]; then
+    log "behind $BEHIND, dirty: $DIRTY_COUNT tracked files; not pulling (no autostash)"; exit 0
+  fi
+  if [ "$DRY" -eq 1 ]; then
+    log "DRY would run: git merge --ff-only origin/$BRANCH_WANTED (behind $BEHIND, tree clean)"; exit 0
+  fi
+  if git merge -q --ff-only "origin/$BRANCH_WANTED" 2>&1; then
+    log "fast-forwarded $BEHIND commits to $(git rev-parse --short HEAD)"; exit 0
+  else
+    log "ERROR behind $BEHIND, tree clean, but merge --ff-only failed; needs a human"; exit 1
+  fi
 fi
 
 if [ "$BEHIND" -gt 0 ]; then

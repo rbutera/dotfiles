@@ -608,3 +608,11 @@ When clean, count `git rev-list --count @{u}..HEAD` (no upstream = treat as 0). 
 
 ### Solution/Fix
 Re-prepended `$HOME/.asdf/shims` straight after the Homebrew line in dot_zprofile.tmpl. Login shell in lumiere now gives v24.16.0; elsewhere the asdf global. Rollback: revert the commit, `chezmoi apply ~/.zprofile`.
+
+## 2026-12-19 -- lumiere-autopush fast-forwards a clean tree that has fallen behind
+
+### Problem
+The script exited "nothing to push" when develop was 0 ahead, before any pull, so a clean ~/dev/lumiere behind origin was never updated and jobs run from that tree used stale code.
+
+### Solution/Fix
+When 0 ahead: up to date -> log; behind + dirty tracked files -> log "behind N, dirty: M tracked files", no pull; behind + clean -> `git merge --ff-only origin/develop` (failure logs and exits 1). Push path unchanged. Added LUMIERE_AUTOPUSH_STATE override (state dir) next to the existing LUMIERE_AUTOPUSH_REPO. Bead workspace-2k5lj.
