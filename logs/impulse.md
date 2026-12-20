@@ -688,3 +688,11 @@ Rule 65: curator launchd units are a second scheduler. Stage 2 (vault-triage) ve
 
 ### Solution/Fix
 Added curator-distill-and-weave-expedition (`10 4 * * *`) and curator-distill-and-weave-notes (`40 4 * * *`), cron, Europe/London, same shape as vault-triage, to `dot_config/impulse/jobs.json.tmpl`, and both ids to `inprocessJobs` in `config.json.tmpl`. Applied both files, kickstarted com.rai.impulse-worker; sync logged 31/31 confirmed paused (paused 2). launchd units deliberately NOT retired: no in-process fire proven yet and the job path has no run-now; first real fire is Wed 9 Dec 04:10 London. The curator's per-vault lock makes the Impulse :00 run win and the launchd :05 run skip. Rollback: remove the 2 ids from inprocessJobs, apply, kickstart.
+
+## 2026-12-20 -- life-loop-weekly writes into the coming Sunday's review file (workspace-wm5mo)
+
+### Problem
+The Sat 19 Dec 14:00 run of `life-loop-weekly` wrote its "## Life Systems (19 Dec)" section into `~/life/docs/weekly-review/2026-12-13.md` (life b883eae1). The prompt said "this week's weekly review file" and pointed at the "newest file", which on any day but Sunday is LAST Sunday's review. The Sunday 18:40 `weekly-review` job only carries sections from the file named after that Sunday (`2026-12-20.md`), so the re-plan would have been missed.
+
+### Solution/Fix
+New `~/life/apps/weekly-review/review-date.mjs` prints the path of the review a date belongs to (Mon-Sat -> coming Sunday, Sunday -> same day), with `review-date.test.mjs` (red against the old last-Sunday rule, then green; life aaa609b6, which also moved the 19 Dec section verbatim into 2026-12-20.md). In `dot_config/impulse/jobs.json.tmpl` both prompt copies (payload and inputs) of `life-loop-weekly` now read last Sunday's file for context and write the section to the path that script prints, creating it if missing and keeping every existing section intact. Trigger unchanged (cron `0 14 * * 6`, Europe/London). Applied with `chezmoi apply ~/.config/impulse/jobs.json` (no onepasswordRead), then `impulse sync-crons` (no prune); read back from Hatchet: `navi/life-loop-weekly` recreated 2026-12-20T04:51:22Z with the new prompt.
