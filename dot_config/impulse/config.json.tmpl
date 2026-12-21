@@ -34,8 +34,7 @@
     "sensorsEnabled": true,
     "heartbeatsEnabled": true,
     "narrateQueueEnabled": true,
-    "stewardshipEnabled": true,
-    "openclawProbeEnabled": false
+    "stewardshipEnabled": true
   }
 {{- else if eq .chezmoi.hostname "latios" }}
   "capabilities": {
@@ -43,8 +42,7 @@
     "sensorsEnabled": true,
     "heartbeatsEnabled": true,
     "narrateQueueEnabled": false,
-    "stewardshipEnabled": false,
-    "openclawProbeEnabled": false
+    "stewardshipEnabled": false
   }
 {{- else }}
   "capabilities": {
@@ -52,8 +50,7 @@
     "sensorsEnabled": true,
     "heartbeatsEnabled": true,
     "narrateQueueEnabled": false,
-    "stewardshipEnabled": false,
-    "openclawProbeEnabled": false
+    "stewardshipEnabled": false
   }
 {{- end }}
 }
