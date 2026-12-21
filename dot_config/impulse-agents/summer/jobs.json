@@ -10,7 +10,7 @@
   "target": {
    "kind": "ark-spawn",
    "agent": "summer",
-   "model": "claude-opus-5-5"
+   "model": "claude-opus-5-6"
   },
   "payload": {
    "kind": "prompt",
@@ -32,7 +32,7 @@
   "inputs": {
    "agent": "summer",
    "workingDir": "/Users/rai/summer",
-   "model": "claude-opus-5-5",
+   "model": "claude-opus-5-6",
    "maxTurns": 150
   }
  },
