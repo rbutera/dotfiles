@@ -15,7 +15,6 @@
     "sensorsEnabled": false,
     "heartbeatsEnabled": false,
     "narrateQueueEnabled": false,
-    "stewardshipEnabled": false,
-    "openclawProbeEnabled": false
+    "stewardshipEnabled": false
   }
 }

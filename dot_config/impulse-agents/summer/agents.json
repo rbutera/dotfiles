@@ -8,8 +8,6 @@
       "diceEnabled": false,
       "warmFollowupEnabled": false,
       "compactThresholdEnabled": false,
-      "openclawTickEnabled": false,
-      "openclawProbeEnabled": false,
       "stewardshipEnabled": false,
       "heartbeats": [],
       "daemonPort": 3855
