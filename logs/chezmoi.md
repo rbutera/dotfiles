@@ -616,3 +616,11 @@ The script exited "nothing to push" when develop was 0 ahead, before any pull, s
 
 ### Solution/Fix
 When 0 ahead: up to date -> log; behind + dirty tracked files -> log "behind N, dirty: M tracked files", no pull; behind + clean -> `git merge --ff-only origin/develop` (failure logs and exits 1). Push path unchanged. Added LUMIERE_AUTOPUSH_STATE override (state dir) next to the existing LUMIERE_AUTOPUSH_REPO. Bead workspace-2k5lj.
+
+## 2026-12-22: prezto safe-ops off everywhere (Malfoy, latios)
+
+### Problem
+Seraphine's session on latios hung 5 minutes on `cp file /dev/null` ("overwrite /dev/null? (y/n)") and Rai's DMs queued behind it. latios's deployed ~/.zpreztorc still had safe-ops 'yes' (the tty-only fix was never applied here), and agent shell snapshots carried `cp -i`.
+
+### Solution/Fix
+Rai, Discord 22 Dec 16:34: "just delete my alias or whatever". dot_zpreztorc.tmpl now sets safe-ops 'no' unconditionally; applied ~/.zpreztorc on latios. Proof: `zsh -ic 'whence -v cp mv rm'` shows no -i. Running agent sessions keep their old snapshot until they restart; other machines need `chezmoi apply ~/.zpreztorc`.
