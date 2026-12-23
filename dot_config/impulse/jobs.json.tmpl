@@ -2087,6 +2087,17 @@
     "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/action-mail-watch.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
   },
   {
+    "id": "parcels-check",
+    "name": "Navi: parcels check (07:20 London; a parcel due today or tomorrow at a house Rai will not be at, late, failed, to collect or held for customs; each problem once; whispers my live session only on something to act on or could-not-check, never DMs Rai; bead workspace-iagne)",
+    "trigger": { "kind": "cron", "expr": "20 7 * * *", "tz": "Europe/London" },
+    "target": { "kind": "script", "bin": "zsh" },
+    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/parcels.mjs --check --whisper"] },
+    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 300 },
+    "enabled": true,
+    "tags": ["navi", "guard", "mail"],
+    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/parcels.mjs --check --whisper"], "cwd": "{{ .chezmoi.homeDir }}/navi", "okExitCodes": [0, 10] }
+  },
+  {
     "id": "nocap-health-watch",
     "name": "RETIRED 15 Dec 2026 (bead workspace-jue8w: Coder unreachable from nimbus, boxes self-monitor): Navi: nocap health watch (every 10m; spitfire + hogwarts via coder ssh; whispers my live session only when health gets worse (ok to degraded/down) or an arksup-* pane sits on the usage-limit menu over 2 min; loud on could-not-check at most hourly; never presses keys, never DMs Rai; bead workspace-jue8w)",
     "trigger": { "kind": "cron", "expr": "*/10 * * * *", "tz": "Europe/London" },
