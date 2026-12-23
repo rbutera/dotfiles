@@ -1,40 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- navi-alarms: Rai's phone alarm server (lumiere apps/navi-alarms, bead workspace-h82ld).
-     127.0.0.1:3861; public via https://alarms.e8n.dev (Cloudflare tunnel -> Caddy). -->
 <plist version="1.0">
 <dict>
-  <key>Label</key>
-  <string>com.rai.navi-alarms</string>
-  <key>ProgramArguments</key>
-  <array>
-    <string>/Users/rai/.config/ark/host-guard.sh</string>
-    <string>--agent</string>
-    <string>infra</string>
-    <string>/opt/homebrew/bin/node</string>
-    <string>/Users/rai/dev/lumiere/apps/navi-alarms/src/main.ts</string>
-  </array>
-  <key>EnvironmentVariables</key>
-  <dict>
-    <key>NAVI_ALARMS_WATCH_SAY</key>
-    <string>1</string>
-    <!-- Index 01 ring router, navi live (docs/ring.md go-live stage 4, bead workspace-tpkm4, 16 Dec 2026). -->
-    <key>NAVI_ALARMS_RING</key>
-    <string>1</string>
-    <key>NAVI_ALARMS_RING_LIVE</key>
-    <string>navi,mirror,agents</string>
-  </dict>
-  <key>WorkingDirectory</key>
-  <string>/Users/rai/dev/lumiere/apps/navi-alarms</string>
-  <key>RunAtLoad</key>
-  <true/>
-  <key>KeepAlive</key>
-  <true/>
-  <key>ThrottleInterval</key>
-  <integer>10</integer>
-  <key>StandardOutPath</key>
-  <string>/Users/rai/.logs/navi-alarms.log</string>
-  <key>StandardErrorPath</key>
-  <string>/Users/rai/.logs/navi-alarms.log</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>NAVI_ALARMS_CHARGER_NUDGE</key>
+		<string>dry</string>
+		<key>NAVI_ALARMS_RING</key>
+		<string>1</string>
+		<key>NAVI_ALARMS_RING_LIVE</key>
+		<string>navi,mirror,agents</string>
+		<key>NAVI_ALARMS_WATCH_SAY</key>
+		<string>1</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>com.rai.navi-alarms</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/rai/.config/ark/host-guard.sh</string>
+		<string>--agent</string>
+		<string>infra</string>
+		<string>/opt/homebrew/bin/node</string>
+		<string>/Users/rai/dev/lumiere/apps/navi-alarms/src/main.ts</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/rai/.logs/navi-alarms.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/rai/.logs/navi-alarms.log</string>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/rai/dev/lumiere/apps/navi-alarms</string>
 </dict>
 </plist>
