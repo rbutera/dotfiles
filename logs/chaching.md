@@ -19,3 +19,11 @@ Added `Library/LaunchAgents/com.chaching.serve.plist.tmpl` (nimbus only, via `.c
 
 ### Solution/Fix
 All eight runs now start at 20 past (02:20, 05:20 ... 23:20). Chronicler stays at :50. The memory use of chaching itself is unchanged; causes and options are in "Nimbus Memory Budget" in the Expedition vault.
+
+## 2026-12-25 -- chaching nightly-freeze runs once a night on nimbus
+
+### Problem
+Even alone at :20, `chaching stats` (2.2 GB) made nimbus-diskguard pause Backblaze. `chaching serve` already sends nimbus's usage every 15 minutes. The only thing stats adds is clearing the `partial` mark on the day before, and only the first run after midnight UTC does that.
+
+### Solution/Fix
+On nimbus the job runs at 02:20 only. Other hosts keep all eight times. Undo: remove the hostname condition in the template and apply it. Details: "Nimbus Memory Budget" in the Expedition vault, bead workspace-51eos.
