@@ -2087,28 +2087,6 @@
     "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/action-mail-watch.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
   },
   {
-    "id": "totoro-ticket-watch",
-    "name": "Navi: Totoro ticket watch (every 10m 08:00-22:50 London until Sun 3 Jan 2027, then does nothing; TodayTix open list only; whispers my live session when seats come back, never buys, never DMs Rai; remove after 3 Jan; bead workspace-38xpy)",
-    "trigger": { "kind": "cron", "expr": "*/10 8-22 * * *", "tz": "Europe/London" },
-    "target": { "kind": "script", "bin": "zsh" },
-    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/show-ticket-watch.mjs --show 25389 --name Totoro --until 2027-01-03"] },
-    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 120 },
-    "enabled": true,
-    "tags": ["navi", "tickets"],
-    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/show-ticket-watch.mjs --show 25389 --name Totoro --until 2027-01-03"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
-  },
-  {
-    "id": "totoro-resale-watch",
-    "name": "Navi: Totoro agent and resale watch (at 7 and 37 past, 08:07-22:37 London until the last show on Sun 3 Jan 2027, then does nothing; reads London Theatre Direct and NightOut pages; whispers my live session per show that gets tickets, and once if a site cannot be checked 6 times in a row; never buys, never DMs Rai; viagogo blocks automatic browsers so it is not watched; remove after 3 Jan; bead workspace-38xpy)",
-    "trigger": { "kind": "cron", "expr": "7,37 8-22 * * *", "tz": "Europe/London" },
-    "target": { "kind": "script", "bin": "zsh" },
-    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/show-resale-watch.mjs"] },
-    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 120 },
-    "enabled": true,
-    "tags": ["navi", "tickets"],
-    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/show-resale-watch.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
-  },
-  {
     "id": "parcels-check",
     "name": "Navi: parcels check (07:20 London; a parcel due today or tomorrow at a house Rai will not be at, late, failed, to collect or held for customs; each problem once; whispers my live session only on something to act on or could-not-check, never DMs Rai; bead workspace-iagne)",
     "trigger": { "kind": "cron", "expr": "20 7 * * *", "tz": "Europe/London" },

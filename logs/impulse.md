@@ -696,3 +696,11 @@ The Sat 19 Dec 14:00 run of `life-loop-weekly` wrote its "## Life Systems (19 De
 
 ### Solution/Fix
 New `~/life/apps/weekly-review/review-date.mjs` prints the path of the review a date belongs to (Mon-Sat -> coming Sunday, Sunday -> same day), with `review-date.test.mjs` (red against the old last-Sunday rule, then green; life aaa609b6, which also moved the 19 Dec section verbatim into 2026-12-20.md). In `dot_config/impulse/jobs.json.tmpl` both prompt copies (payload and inputs) of `life-loop-weekly` now read last Sunday's file for context and write the section to the path that script prints, creating it if missing and keeping every existing section intact. Trigger unchanged (cron `0 14 * * 6`, Europe/London). Applied with `chezmoi apply ~/.config/impulse/jobs.json` (no onepasswordRead), then `impulse sync-crons` (no prune); read back from Hatchet: `navi/life-loop-weekly` recreated 2026-12-20T04:51:22Z with the new prompt.
+
+## 2026-12-25 -- Remove both Totoro ticket watches
+
+### Problem
+Rai dropped the Totoro plan (Discord to Malfoy, 25 Dec 20:50), so the two watches had nothing left to do.
+
+### Solution/Fix
+Removed totoro-ticket-watch and totoro-resale-watch from dot_config/impulse/jobs.json.tmpl.
