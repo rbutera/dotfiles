@@ -11,3 +11,11 @@ Rai wanted the pooled chaching dashboard reachable off the tailnet.
 
 ### Solution/Fix
 Added `Library/LaunchAgents/com.chaching.serve.plist.tmpl` (nimbus only, via `.chezmoiignore`): `chaching serve` with HOST=127.0.0.1, PORT=4891 (serve --port is ignored), ORIGIN=https://chaching.e8n.dev, KeepAlive. Needs chaching >= 1.19.1 (scans at boot). Published through the e8n Cloudflare tunnel and Caddy, gated by a Cloudflare Access app (rai@rbutera.com only). Runbook: ~/expedition/Nimbus Operations.md.
+
+## 2026-12-25 -- chaching nightly-freeze moved from :50 to :20
+
+### Problem
+`chaching stats` peaks at about 2.2 GB on nimbus and started in the same minute as the hourly Chronicler run (:50). Together they pushed swap up, free disk down, and nimbus-diskguard paused Backblaze.
+
+### Solution/Fix
+All eight runs now start at 20 past (02:20, 05:20 ... 23:20). Chronicler stays at :50. The memory use of chaching itself is unchanged; causes and options are in "Nimbus Memory Budget" in the Expedition vault.
