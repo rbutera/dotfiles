@@ -1,3 +1,11 @@
+## 2026-12-26: tempograph MCP server pinned to mcp 1.x
+
+### Problem
+tempograph failed on every start: it imports `mcp.server.fastmcp`, which mcp 2.x removed.
+
+### Solution/Fix
+`uvx` now runs it with `--with "mcp<2"`. Drop the pin once tempograph supports mcp 2.
+
 ## 2026-09-13 — Default Codex model → GPT-6 Astra, reasoning effort medium
 
 Rai asked to make the default Codex agent GPT-6 Astra. Confirmed the model id is

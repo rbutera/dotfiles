@@ -68,7 +68,7 @@ BASE = {
         },
         "tempograph": {
             "command": "uvx",
-            "args": ["--from", "tempograph[full]", "tempograph-server"],
+            "args": ["--with", "mcp<2", "--from", "tempograph[full]", "tempograph-server"],
         },
         "oss-autopilot": {
             "command": "npx",
