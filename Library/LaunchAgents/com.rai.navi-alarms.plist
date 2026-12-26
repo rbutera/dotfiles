@@ -9,7 +9,7 @@
 		<key>NAVI_ALARMS_RING</key>
 		<string>1</string>
 		<key>NAVI_ALARMS_RING_LIVE</key>
-		<string>navi,mirror,agents</string>
+		<string>navi,mirror,agents,guide</string>
 		<key>NAVI_ALARMS_WATCH_SAY</key>
 		<string>1</string>
 	</dict>

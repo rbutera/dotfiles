@@ -1,6 +1,10 @@
 # launchagents
 
 
+## 2026-12-26: ring "directions to X" and "I'm lost" go live
+
+`NAVI_ALARMS_RING_LIVE` in `com.rai.navi-alarms.plist` is now `navi,mirror,agents,guide` (stage 7 in ring.md). His phone runs app 1.0.49, which takes guide cards. Back out: remove `guide`, apply, bootout and bootstrap. Bead workspace-tpkm4.
+
 ## 2026-11-18 -- com.rai.lumiere-autopush (workspace-xnv9g)
 
 ### Problem
