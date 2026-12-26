@@ -4,6 +4,10 @@
 
 **Changes:** Added a `chaching` host group for Kinto, Latios, and Nimbus, exported `CHACHING_DATABASE_URL` on those hosts from `op://dev/Neon Chaching Connection String/credential`, and added a portable macOS launch agent that resolves the globally installed Chaching CLI from each machine's managed toolchain paths and runs `chaching stats --no-art` nightly at 23:50.
 
+## 2026-12-26: no nightly stats job on nimbus
+
+`com.chaching.nightly-freeze` is ignored on nimbus. Since chaching 1.19.5 the serve process sends the finished day without the "partial" mark: checked on 25 Dec, 8 rows, 0 partial, last written 00:15 UTC, before the 02:20 job. latios keeps its job. Undo: drop the nimbus condition in .chezmoiignore and apply. Beads workspace-e7b0v, workspace-51eos.
+
 ## 2026-11-08 -- chaching serve on nimbus, published as chaching.e8n.dev
 
 ### Problem

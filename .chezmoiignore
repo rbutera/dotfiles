@@ -26,7 +26,8 @@ mac
 .config/.karabiner
 {{ end }}
 
-{{ if not (and (eq .chezmoi.os "darwin") (has .chezmoi.hostname .host_groups.chaching)) }}
+{{/* nimbus runs chaching serve, which marks finished days itself since 1.19.5 */}}
+{{ if or (eq .chezmoi.hostname "nimbus") (not (and (eq .chezmoi.os "darwin") (has .chezmoi.hostname .host_groups.chaching))) }}
 Library/LaunchAgents/com.chaching.nightly-freeze.plist
 {{ end }}
 
