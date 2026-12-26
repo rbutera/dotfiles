@@ -50,3 +50,11 @@ Chronicler summary gaps never closed on their own, and the qmd `chronicler` coll
 ### Solution/Fix
 - `dot_config/impulse/jobs.json.tmpl`: new job `chronicler-summary-backfill` after `chronicler-weekly-summary`, cron `30 6 * * 1` Europe/London, `summary-backfill --agent navi --max 2 --budget-min 60`, added with `enabled: false` (Hatchet registers jobs after an impulse-worker restart; flip it on deliberately, it costs LLM quota).
 - `dot_config/qmd/index.yml`: chronicler collection ignores `summaries/legacy/**` and `summaries/day-digests/**`. Applied that file only and ran `qmd update` (no re-embed): chronicler files 525 -> 370.
+
+## 2026-12-26 -- Personal skip words for `chronicler deal`
+
+### Problem
+`chronicler deal` picks small light moments from the chat record. Its built-in list covers hard subjects in general, but not names and personal words, which stay out of the lumiere repo.
+
+### Solution/Fix
+Added a top-level `dealSkipWords` list to `dot_chronicler.json.tmpl`. Whole words or phrases, any case, `*` at the end for any ending. A malformed list makes `deal` exit 2.
