@@ -736,3 +736,11 @@ The weekly transcript archive had been taking agents' memory notes for weeks and
 
 ### Solution/Fix
 New job `agent-memory-backup`, daily 03:05: copies every project memory folder to a git repo on the NVMe and whispers Navi when a folder loses many notes (workspace-5cz70).
+
+## 2026-12-27 -- release-watch job (workspace-514xd)
+
+### Problem
+Rai's songs reach the shops in a day or two, and then nobody owned the last steps (words, Spotify loop, wide video, release page).
+
+### Solution/Fix
+New job `release-watch`, every 30 min (`10,40 * * * *`, Europe/London), script `~/navi/bin/release-watch.mjs`. It reads DistroKid's mail subjects, keeps `~/navi/state/releases.json`, and gives each new song a page, one follow-up bead and one whisper to Navi. Applied only `~/.config/impulse/jobs.json`, then `sync-crons`.

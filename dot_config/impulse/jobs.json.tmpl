@@ -2106,6 +2106,17 @@
     "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/action-mail-watch.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
   },
   {
+    "id": "release-watch",
+    "name": "Navi: release watch (every 30m; reads DistroKid mail subjects; a new song gets a page in ~/notes, one follow-up bead and one whisper to my live session, and one more whisper when it is live on Spotify and Apple; exit 2 = could not check; never DMs Rai; bead workspace-514xd)",
+    "trigger": { "kind": "cron", "expr": "10,40 * * * *", "tz": "Europe/London" },
+    "target": { "kind": "script", "bin": "zsh" },
+    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/release-watch.mjs"] },
+    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 600 },
+    "enabled": true,
+    "tags": ["navi", "mail", "music"],
+    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/release-watch.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
+  },
+  {
     "id": "parcels-check",
     "name": "Navi: parcels check (07:20 London; a parcel due today or tomorrow at a house Rai will not be at, late, failed, to collect or held for customs; each problem once; whispers my live session only on something to act on or could-not-check, never DMs Rai; bead workspace-iagne)",
     "trigger": { "kind": "cron", "expr": "20 7 * * *", "tz": "Europe/London" },
