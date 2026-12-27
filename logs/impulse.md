@@ -728,3 +728,11 @@ All agents log in through nocap since 27 Dec, but only the old tokenmaxx guard w
 
 ### Solution/Fix
 Turned `nocap-health-watch` on again (every 10 min, now nimbus and latios). `tokenmaxx-health-guard` runs once a day at 09:20 until plain `claude` and scripts move too (workspace-hytxa).
+
+## 2026-12-27 -- Daily backup of the agents' memory notes
+
+### Problem
+The weekly transcript archive had been taking agents' memory notes for weeks and nobody was told.
+
+### Solution/Fix
+New job `agent-memory-backup`, daily 03:05: copies every project memory folder to a git repo on the NVMe and whispers Navi when a folder loses many notes (workspace-5cz70).
