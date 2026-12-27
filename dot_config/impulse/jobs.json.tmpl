@@ -2044,8 +2044,8 @@
   },
   {
     "id": "tokenmaxx-health-guard",
-    "name": "Navi: tokenmaxx health guard (hourly at :20; reads tokenmaxx status on nimbus + latios, whispers my live session when a Claude login is dead >1h or no usable fallback exists; bead workspace-g6ibi)",
-    "trigger": { "kind": "cron", "expr": "20 * * * *", "tz": "Europe/London" },
+    "name": "Navi: tokenmaxx health guard (daily 09:20 until plain claude moves to nocap, workspace-hytxa; reads tokenmaxx status on nimbus + latios, whispers my live session when a Claude login is dead >1h or no usable fallback exists; bead workspace-g6ibi)",
+    "trigger": { "kind": "cron", "expr": "20 9 * * *", "tz": "Europe/London" },
     "target": { "kind": "script", "bin": "zsh" },
     "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/tokenmaxx-health-guard.mjs"] },
     "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 180 },
@@ -2099,12 +2099,12 @@
   },
   {
     "id": "nocap-health-watch",
-    "name": "RETIRED 15 Dec 2026 (bead workspace-jue8w: Coder unreachable from nimbus, boxes self-monitor): Navi: nocap health watch (every 10m; spitfire + hogwarts via coder ssh; whispers my live session only when health gets worse (ok to degraded/down) or an arksup-* pane sits on the usage-limit menu over 2 min; loud on could-not-check at most hourly; never presses keys, never DMs Rai; bead workspace-jue8w)",
+    "name": "Navi: nocap health watch (every 10m; nimbus + latios over ssh; whispers my live session when the Claude login pool gets worse, a login needs signing in for over 1 h, no login is usable, an agent pane sits on a limit or login menu for over 2 min, or a Mac could not be checked twice in a row; once per change, then daily, one line when fixed; read only; bead workspace-h0nn7)",
     "trigger": { "kind": "cron", "expr": "*/10 * * * *", "tz": "Europe/London" },
     "target": { "kind": "script", "bin": "zsh" },
     "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/nocap-health-watch.mjs"] },
     "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 600 },
-    "enabled": false,
+    "enabled": true,
     "tags": ["navi", "guard", "nocap"],
     "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/nocap-health-watch.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
   },

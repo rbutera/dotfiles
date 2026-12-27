@@ -720,3 +720,11 @@ Rai's gym training stopped for five weeks and nothing noticed.
 
 ### Solution/Fix
 The weekly job now runs `quiet-stop.mjs` before it sets the week's goals (bead workspace-ylrwz).
+
+## 2026-12-27 -- Watch the nocap login pool on nimbus and latios
+
+### Problem
+All agents log in through nocap since 27 Dec, but only the old tokenmaxx guard was watching.
+
+### Solution/Fix
+Turned `nocap-health-watch` on again (every 10 min, now nimbus and latios). `tokenmaxx-health-guard` runs once a day at 09:20 until plain `claude` and scripts move too (workspace-hytxa).
