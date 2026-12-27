@@ -704,3 +704,11 @@ Rai dropped the Totoro plan (Discord to Malfoy, 25 Dec 20:50), so the two watche
 
 ### Solution/Fix
 Removed totoro-ticket-watch and totoro-resale-watch from dot_config/impulse/jobs.json.tmpl.
+
+## 2026-12-27 -- week-plan-daily rolls finished weeks first
+
+### Problem
+Rai's Week Plan note had grown to 985 lines (old weeks and travel research).
+
+### Solution/Fix
+The job now runs `week-plan.mjs roll --apply` before it reads the note (bead workspace-bz607).
