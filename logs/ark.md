@@ -320,3 +320,11 @@ Ark appends `extraClaudeArgs` to the launched `claude` command (`runtime.ts`
 **Takes effect on the NEXT ark session start / `ark restart`; running sessions keep
 their current effort.** Tilly on latios picks it up after the dotfiles repo is
 pushed and `chezmoi apply ~/tilly/ark.json` runs there, then an `ark restart`.
+
+## 2026-12-27 -- Navi's Claude requests go through nocap
+
+### Problem
+Rai asked for one shared pool of his personal Claude logins (19 Dec 2026). Every other agent on nimbus and latios was already on it; Navi still used tokenmaxx.
+
+### Solution/Fix
+Added a `--settings` pair at the front of `extraClaudeArgs` in `navi/ark.json.tmpl`, pointing `ANTHROPIC_BASE_URL` at nocap (127.0.0.1:8469). Rollback: remove the pair, apply, and let another agent restart the session.
