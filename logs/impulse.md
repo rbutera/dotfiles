@@ -712,3 +712,11 @@ Rai's Week Plan note had grown to 985 lines (old weeks and travel research).
 
 ### Solution/Fix
 The job now runs `week-plan.mjs roll --apply` before it reads the note (bead workspace-bz607).
+
+## 2026-12-27 -- life-loop-weekly runs quiet-stop
+
+### Problem
+Rai's gym training stopped for five weeks and nothing noticed.
+
+### Solution/Fix
+The weekly job now runs `quiet-stop.mjs` before it sets the week's goals (bead workspace-ylrwz).
