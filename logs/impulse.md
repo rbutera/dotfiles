@@ -6,6 +6,14 @@ Fri 20 Nov: Tesco emailed at 07:36 that the 9-10 grocery order's payment had fai
 ### Fix
 Added job `action-mail-watch` (cron `*/15 6-21 * * *`, Europe/London, timeout 300, node script `~/navi/bin/action-mail-watch.mjs`). It searches `in:anywhere` (so archived Auto/* mail counts) over the time since its last good check, matches subject + snippet against action-needed shapes, and whispers Navi's live session one line per new hit with any deadline. Could-not-check whispers loudly and exits 2. Tests: `~/navi/bin/action-mail-watch.test.mjs`. Applied with `chezmoi apply ~/.config/impulse/jobs.json`, then `sync-crons --prune`. Note: `~/expedition/Action Needed Mail Watch.md`.
 
+## 2026-12-28 -- bztransmit-restart threshold 8192 to 10240 MB
+
+### Problem
+The guard ended a backup pass at 10:17 after 4 h 38, at 8,412 MB. No backup had finished since 24 Dec. Passes that finish stay under 6.5 GB; this one had four days of changes to work through.
+
+### Solution/Fix
+Threshold 10240 in payload.args and inputs.args, just above nimbus-diskguard's pause line (10000 MB for now). Put both back after a finished pass (bead workspace-wstz6).
+
 ## 2026-11-18 -- stewardship-emit job (portfolio-pulse + mission-board-staleness)
 
 ### Problem
