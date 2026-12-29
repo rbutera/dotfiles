@@ -2097,11 +2097,11 @@
     "name": "Navi: tokenmaxx health guard (daily 09:20 until plain claude moves to nocap, workspace-hytxa; reads tokenmaxx status on nimbus + latios, whispers my live session when a Claude login is dead >1h or no usable fallback exists; bead workspace-g6ibi)",
     "trigger": { "kind": "cron", "expr": "20 9 * * *", "tz": "Europe/London" },
     "target": { "kind": "script", "bin": "zsh" },
-    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/tokenmaxx-health-guard.mjs"] },
+    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; node {{ .chezmoi.homeDir }}/navi/bin/tokenmaxx-health-guard.mjs; s=$?; if (( s == 1 )); then exit 0; fi; exit $s"] },
     "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 180 },
     "enabled": true,
     "tags": ["navi", "guard", "tokenmaxx"],
-    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/tokenmaxx-health-guard.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
+    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; node {{ .chezmoi.homeDir }}/navi/bin/tokenmaxx-health-guard.mjs; s=$?; if (( s == 1 )); then exit 0; fi; exit $s"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
   },
   {
     "id": "bind-mount-guard",

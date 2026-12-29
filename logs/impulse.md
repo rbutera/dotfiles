@@ -784,3 +784,11 @@ Next small batch of the move off Hatchet; the first frequent whisper job.
 
 ### Solution/Fix
 Added both ids to `inprocessJobs` in `config.json.tmpl` (42 to 44 listed). Applied only `~/.config/impulse/config.json`, then restarted `com.rai.impulse-worker`. Rollback: remove the two ids, apply, restart.
+
+## 2026-12-29 -- tokenmaxx-health-guard: an alarm is not a failed run (workspace-hytxa)
+
+### Problem
+The guard exits 1 when it has something to report, so every run counted as failed and impulse-job-freshness alarmed on top, daily.
+
+### Solution/Fix
+The job maps exit 1 to 0 (the guard whispers by itself). 2 and 3 still count as failed. The job goes away with workspace-hytxa on 3 Jan.
