@@ -776,3 +776,11 @@ Rai wants two tickets for "We Saw That" at the Top Secret Comedy Club. Every sho
 
 ### Solution/Fix
 New job `comedy-returns-watch`, every 15 min 08:00-22:45 (`*/15 8-22 * * *`, Europe/London), script `~/navi/bin/comedy-returns-watch.mjs`. It reads the club's own pages and whispers Navi once when tickets are back or a new date is listed. Exits 0 and 10 count as good, 2 is could not check. It does nothing after 30 June 2027, so the job can be removed then. Applied only `~/.config/impulse/jobs.json`, then `sync-crons`.
+
+## 2026-12-29 -- action-mail-watch and comedy-returns-watch run in-process (workspace-0hcok)
+
+### Problem
+Next small batch of the move off Hatchet; the first frequent whisper job.
+
+### Solution/Fix
+Added both ids to `inprocessJobs` in `config.json.tmpl` (42 to 44 listed). Applied only `~/.config/impulse/config.json`, then restarted `com.rai.impulse-worker`. Rollback: remove the two ids, apply, restart.
