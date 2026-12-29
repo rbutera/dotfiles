@@ -792,3 +792,11 @@ The guard exits 1 when it has something to report, so every run counted as faile
 
 ### Solution/Fix
 The job maps exit 1 to 0 (the guard whispers by itself). 2 and 3 still count as failed. The job goes away with workspace-hytxa on 3 Jan.
+
+## 2026-12-29 -- streaks-evening asks at most one question
+
+### Problem
+The evening batch asked Rai for up to 28 habits, and most nights nobody answered. A tick card sent on 27 and 28 Dec was never tapped.
+
+### Solution/Fix
+The job message now says: fill from data, leave the rest unknown, one question at most and only in a live chat, never about porn or no-fap. Changed in both `payload.args` and `inputs.args`.
