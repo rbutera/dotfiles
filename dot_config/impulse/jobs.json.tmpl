@@ -2137,6 +2137,17 @@
     "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/action-mail-watch.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
   },
   {
+    "id": "comedy-returns-watch",
+    "name": "Navi: We Saw That returns watch (every 15m 08:00-22:45 London; reads the Top Secret Comedy Club's own pages; whispers my live session once when tickets for a wanted date are back or a new date is listed, and once when blind 4 rounds in a row; exit 2 = could not check; never buys, never DMs Rai; does nothing after 30 June 2027; bead workspace-c8dvl)",
+    "trigger": { "kind": "cron", "expr": "*/15 8-22 * * *", "tz": "Europe/London" },
+    "target": { "kind": "script", "bin": "zsh" },
+    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/comedy-returns-watch.mjs"] },
+    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 300 },
+    "enabled": true,
+    "tags": ["navi", "tickets"],
+    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/comedy-returns-watch.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi", "okExitCodes": [0, 10] }
+  },
+  {
     "id": "release-watch",
     "name": "Navi: release watch (every 30m; reads DistroKid mail subjects; a new song gets a page in ~/notes, one follow-up bead and one whisper to my live session, and one more whisper when it is live on Spotify and Apple; exit 2 = could not check; never DMs Rai; bead workspace-514xd)",
     "trigger": { "kind": "cron", "expr": "10,40 * * * *", "tz": "Europe/London" },

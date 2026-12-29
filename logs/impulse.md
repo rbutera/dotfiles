@@ -768,3 +768,11 @@ Raised to 10240 MB on 28 Dec so a long Backblaze pass could finish.
 
 ### Solution/Fix
 Two passes finished (28 and 29 Dec), so the threshold is 8192 MB again.
+
+## 2026-12-29 -- comedy-returns-watch job (workspace-c8dvl)
+
+### Problem
+Rai wants two tickets for "We Saw That" at the Top Secret Comedy Club. Every show to the end of June 2027 is sold out, and returned tickets go fast.
+
+### Solution/Fix
+New job `comedy-returns-watch`, every 15 min 08:00-22:45 (`*/15 8-22 * * *`, Europe/London), script `~/navi/bin/comedy-returns-watch.mjs`. It reads the club's own pages and whispers Navi once when tickets are back or a new date is listed. Exits 0 and 10 count as good, 2 is could not check. It does nothing after 30 June 2027, so the job can be removed then. Applied only `~/.config/impulse/jobs.json`, then `sync-crons`.
