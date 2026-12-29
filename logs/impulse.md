@@ -1,3 +1,11 @@
+## 2026-12-29 -- fluxer-prune job (bead workspace-nxlgp)
+
+### Problem
+The Fluxer app downloads up to eight versions a day (about 300 MB each) and only cleans up when it restarts. On 29 Dec that helped take the boot disk to 9.2 GB free.
+
+### Fix
+Added job `fluxer-prune` (cron `22 3,15 * * *`, Europe/London, node script `~/navi/bin/fluxer-prune.mjs --apply`). It keeps every version named in the app's state.json (the keys of `shell_ranges` do not count), the one the running app loaded, and anything younger than 2 hours. Anything unexpected deletes nothing and exits 2. Log: `~/Library/Logs/fluxer-prune.log`. Tests: `~/navi/bin/fluxer-prune.test.mjs`.
+
 ## 2026-11-20 -- action-mail-watch job (bead workspace-z62pw)
 
 ### Problem

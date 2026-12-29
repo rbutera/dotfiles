@@ -716,6 +716,37 @@
     }
   },
   {
+    "id": "fluxer-prune",
+    "name": "Fluxer old-version prune, twice a day (removes renderer versions nobody needs; workspace-nxlgp)",
+    "trigger": {
+      "kind": "cron",
+      "expr": "22 3,15 * * *",
+      "tz": "Europe/London"
+    },
+    "target": {
+      "kind": "script",
+      "bin": "zsh"
+    },
+    "payload": {
+      "kind": "shell",
+      "cmd": "zsh",
+      "args": ["-lc", "exec node {{ .chezmoi.homeDir }}/navi/bin/fluxer-prune.mjs --apply"]
+    },
+    "policy": {
+      "maxConcurrent": 1,
+      "quotaAware": false,
+      "dedupe": "skip-if-running",
+      "timeout": 120
+    },
+    "enabled": true,
+    "tags": ["infrastructure", "nimbus"],
+    "inputs": {
+      "cmd": "zsh",
+      "args": ["-lc", "exec node {{ .chezmoi.homeDir }}/navi/bin/fluxer-prune.mjs --apply"],
+      "cwd": "{{ .chezmoi.homeDir }}"
+    }
+  },
+  {
     "id": "todoist-roll-habits",
     "name": "Todoist nightly habit roll-forward (recurring tasks overdue >24h move to next occurrence, nothing completed; workspace-u45us)",
     "trigger": {
