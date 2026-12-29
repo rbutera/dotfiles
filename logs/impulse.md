@@ -760,3 +760,11 @@ Rai's songs reach the shops in a day or two, and then nobody owned the last step
 
 ### Solution/Fix
 New job `release-watch`, every 30 min (`10,40 * * * *`, Europe/London), script `~/navi/bin/release-watch.mjs`. It reads DistroKid's mail subjects, keeps `~/navi/state/releases.json`, and gives each new song a page, one follow-up bead and one whisper to Navi. Applied only `~/.config/impulse/jobs.json`, then `sync-crons`.
+
+## 2026-12-29 -- bztransmit-restart back to 8192 MB
+
+### Problem
+Raised to 10240 MB on 28 Dec so a long Backblaze pass could finish.
+
+### Solution/Fix
+Two passes finished (28 and 29 Dec), so the threshold is 8192 MB again.
