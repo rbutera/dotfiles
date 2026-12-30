@@ -800,3 +800,11 @@ The evening batch asked Rai for up to 28 habits, and most nights nobody answered
 
 ### Solution/Fix
 The job message now says: fill from data, leave the rest unknown, one question at most and only in a live chat, never about porn or no-fap. Changed in both `payload.args` and `inputs.args`.
+
+## 2026-12-30 -- dad-draft-wake job
+
+### Problem
+Athena's 15-minute watch was a timer inside her own session. She was auto-parked at 00:24 and nobody looked until 14:26.
+
+### Solution/Fix
+New Impulse job `dad-draft-wake` (7,22,37,52 past, 07 to 22 London) runs ~/navi/bin/dad-draft-wake.mjs, which wakes her when something new comes. Ends itself after 8 Jan 2027.
