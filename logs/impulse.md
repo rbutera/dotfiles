@@ -6,6 +6,14 @@ The Fluxer app downloads up to eight versions a day (about 300 MB each) and only
 ### Fix
 Added job `fluxer-prune` (cron `22 3,15 * * *`, Europe/London, node script `~/navi/bin/fluxer-prune.mjs --apply`). It keeps every version named in the app's state.json (the keys of `shell_ranges` do not count), the one the running app loaded, and anything younger than 2 hours. Anything unexpected deletes nothing and exits 2. Log: `~/Library/Logs/fluxer-prune.log`. Tests: `~/navi/bin/fluxer-prune.test.mjs`.
 
+## 2026-12-31 -- tokenmaxx-health-guard switched off
+
+### Problem
+Both tokenmaxx logins on nimbus (and all three on latios) are dead, and plain `claude -p` hung on port 8459. All agents have been on nocap since 27 Dec.
+
+### Solution/Fix
+`~/.claude/settings.json` on nimbus and latios now points at nocap (`ANTHROPIC_BASE_URL` port 8469 and `_CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL=1`; both keys are machine-local, the modify script keeps them). Backup beside it: `settings.json.before-nocap-20261231`. Job disabled in `jobs.json.tmpl`. Bead workspace-hytxa.
+
 ## 2026-11-20 -- action-mail-watch job (bead workspace-z62pw)
 
 ### Problem

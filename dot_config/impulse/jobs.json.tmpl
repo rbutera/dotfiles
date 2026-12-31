@@ -2110,7 +2110,7 @@
     "target": { "kind": "script", "bin": "zsh" },
     "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; node {{ .chezmoi.homeDir }}/navi/bin/tokenmaxx-health-guard.mjs; s=$?; if (( s == 1 )); then exit 0; fi; exit $s"] },
     "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 180 },
-    "enabled": true,
+    "enabled": false,
     "tags": ["navi", "guard", "tokenmaxx"],
     "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; node {{ .chezmoi.homeDir }}/navi/bin/tokenmaxx-health-guard.mjs; s=$?; if (( s == 1 )); then exit 0; fi; exit $s"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
   },
