@@ -2192,6 +2192,17 @@
     "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/nocap-health-watch.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
   },
   {
+    "id": "claude-week-pace",
+    "name": "Navi: Claude week pace (hourly at :23; logs the weekly limit of every account, forecasts ten days through the resets, whispers my live session when the pool will run dry; nothing to Rai; bead workspace-iq3l3)",
+    "trigger": { "kind": "cron", "expr": "23 * * * *", "tz": "Europe/London" },
+    "target": { "kind": "script", "bin": "zsh" },
+    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/claude-week-pace.mjs"] },
+    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 120 },
+    "enabled": true,
+    "tags": ["navi", "guard", "nocap"],
+    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/claude-week-pace.mjs"], "cwd": "{{ .chezmoi.homeDir }}/navi" }
+  },
+  {
     "id": "staged-send-rearm",
     "name": "Navi: re-arm staged DMs that lost their waiter to a reboot (every 15m; respawns future jobs, late-sends under 2h, else whispers Navi; bead workspace-wre58)",
     "trigger": { "kind": "cron", "expr": "*/15 * * * *", "tz": "Europe/London" },

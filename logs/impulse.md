@@ -816,3 +816,11 @@ Athena's 15-minute watch was a timer inside her own session. She was auto-parked
 
 ### Solution/Fix
 New Impulse job `dad-draft-wake` (7,22,37,52 past, 07 to 22 London) runs ~/navi/bin/dad-draft-wake.mjs, which wakes her when something new comes. Ends itself after 8 Jan 2027.
+
+## 2026-12-31 -- claude-week-pace job
+
+### Problem
+Claude use counts at half until 4 Jan 2027. At the normal rate our week needs nearly both £180 accounts, and nothing warned before the pool ran dry.
+
+### Solution/Fix
+New hourly Impulse job `claude-week-pace` runs ~/navi/bin/claude-week-pace.mjs: logs the weekly limits, forecasts ten days, whispers Navi when a dry stretch is coming.
