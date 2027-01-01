@@ -1,6 +1,14 @@
 # launchagents
 
 
+## 2027-01-01: com.rai.cortex-mcp gets CORTEX_PLANE_OFF=1 (nimbus, edited in place)
+
+### Problem
+Plane is switched off, and the Cortex server still asked it for tasks every 5 minutes, logging a full error page each time (85 MB log).
+
+### Solution/Fix
+Added `CORTEX_PLANE_OFF=1` to EnvironmentVariables in the deployed `~/Library/LaunchAgents/com.rai.cortex-mcp.plist`, then bootout and bootstrap. This plist is not chezmoi-managed and holds keys, so it has no source here on purpose; nothing was applied. Back out: remove the key, bootout, bootstrap (kickstart keeps the old environment). Code: lumiere cee5a852. Bead workspace-b5znb.
+
 ## 2026-12-26: ring "directions to X" and "I'm lost" go live
 
 `NAVI_ALARMS_RING_LIVE` in `com.rai.navi-alarms.plist` is now `navi,mirror,agents,guide` (stage 7 in ring.md). His phone runs app 1.0.49, which takes guide cards. Back out: remove `guide`, apply, bootout and bootstrap. Bead workspace-tpkm4.
