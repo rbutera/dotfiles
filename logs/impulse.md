@@ -843,3 +843,11 @@ Obsidian on latios stopped syncing ~/notes on 29 Dec about 22:10 and nobody noti
 
 ### Solution/Fix
 New Impulse job `obsidian-latios-check`, every 2 h 07:00 to 23:00 London (`0 7-23/2 * * *`), runs `~/navi/bin/obsidian-latios-check.mjs --repair --whisper`. It compares the vault by content hash and restarts Obsidian on latios when files are over 2 h late and the Mac is idle. Exits 0, 2 (could not check) and 10 (behind) count as good runs, because the script whispers by itself. Applied only `~/.config/impulse/jobs.json`. It is not in `inprocessJobs`, so it runs on Hatchet until it is listed there.
+
+## 2027-01-01 -- morning-show-evening job (workspace-oyx0y)
+
+### Problem
+Rai's morning film (First Cup) had no evening trigger; Navi had to remember to start it.
+
+### Solution/Fix
+New Impulse job `morning-show-evening`, 19:30 Europe/London daily: one whisper to Navi to make tomorrow's film with the navi:morning-show skill. Applied only `~/.config/impulse/jobs.json`. It is not in `inprocessJobs`: the plan note puts "Rai through Navi" whisper jobs in the last group to move, so it runs on Hatchet. It needs a worker restart (run-worker.sh then runs `sync-crons --prune`) to be armed.

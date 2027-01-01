@@ -3568,6 +3568,35 @@
       "args": ["-lc", "exec bash {{ .chezmoi.homeDir }}/navi/bin/e8n-db-dump.sh >> {{ .chezmoi.homeDir }}/.logs/e8n-db-dump.log 2>&1"],
       "cwd": "{{ .chezmoi.homeDir }}"
     }
+  },
+  {
+    "id": "morning-show-evening",
+    "name": "Navi: First Cup evening whisper (19:30 London daily: make tomorrow's morning film; bead workspace-oyx0y)",
+    "trigger": { "kind": "cron", "expr": "30 19 * * *", "tz": "Europe/London" },
+    "target": { "kind": "script", "bin": "/bin/sh" },
+    "payload": {
+      "kind": "shell",
+      "cmd": "/bin/sh",
+      "args": [
+        "-c",
+        "ARK_WHISPER_TOKEN=\"$(cat {{ .chezmoi.homeDir }}/navi/state/whisper-token)\" exec {{ .chezmoi.homeDir }}/Library/pnpm/ark whisper message -w {{ .chezmoi.homeDir }}/navi --source morning-show-evening \"$1\"",
+        "morning-show",
+        "First Cup (Impulse job morning-show-evening): make tomorrow's film now with the navi:morning-show skill. Agree the halves with Malfoy by 20:00. Skip it if he said no film for tomorrow, and say nothing to him about making it."
+      ]
+    },
+    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 60 },
+    "enabled": true,
+    "tags": ["navi", "morning-show", "nimbus"],
+    "inputs": {
+      "cmd": "/bin/sh",
+      "args": [
+        "-c",
+        "ARK_WHISPER_TOKEN=\"$(cat {{ .chezmoi.homeDir }}/navi/state/whisper-token)\" exec {{ .chezmoi.homeDir }}/Library/pnpm/ark whisper message -w {{ .chezmoi.homeDir }}/navi --source morning-show-evening \"$1\"",
+        "morning-show",
+        "First Cup (Impulse job morning-show-evening): make tomorrow's film now with the navi:morning-show skill. Agree the halves with Malfoy by 20:00. Skip it if he said no film for tomorrow, and say nothing to him about making it."
+      ],
+      "cwd": "{{ .chezmoi.homeDir }}"
+    }
   }
 ]
 {{- else }}
