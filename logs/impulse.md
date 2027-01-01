@@ -824,3 +824,14 @@ Claude use counts at half until 4 Jan 2027. At the normal rate our week needs ne
 
 ### Solution/Fix
 New hourly Impulse job `claude-week-pace` runs ~/navi/bin/claude-week-pace.mjs: logs the weekly limits, forecasts ten days, whispers Navi when a dry stretch is coming.
+
+## 2027-01-01 -- ten more jobs run in-process (bead workspace-0hcok)
+
+### Problem
+51 enabled jobs were still on Hatchet, whose engine and Postgres take hundreds of MB on a 16 GB machine. Two jobs per batch was slower than the evidence called for.
+
+### Solution/Fix
+Added to `inprocessJobs`: parcels-check, agent-memory-backup, fluxer-prune, bztransmit-restart, claude-week-pace, release-watch, npm-exempt-update, ark-discord-failed-audio-sweep, ark-hop-ready, discord-profile-check. None can message a person. All fire off the busy minutes: the in-process scheduler runs at most 10 jobs at once and drops the eleventh (it does not queue), so the */2, */5 and */15 jobs must wait until that is fixed.
+
+### Rollback
+Remove those ten ids from `inprocessJobs`, `chezmoi apply ~/.config/impulse/config.json`, restart com.rai.impulse-worker, expect `resumed 10`.
