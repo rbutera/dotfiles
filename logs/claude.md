@@ -554,3 +554,11 @@ Rai asked on 2026-08-04 for the impeccable frontend taste/design skill pack on n
 - The installer was run with `--scope=project` in a scratch dir, then the output was added through chezmoi: `dot_claude/skills/impeccable/` (SKILL.md, reference/, scripts/) and `dot_claude/agents/impeccable-*.md` (four helper agents the installer adds). `--no-hooks` means settings.json was not touched.
 - The 19M engine binary (`scripts/bin/darwin-arm64/impeccable`) is not tracked: `.chezmoiignore` now ignores `.claude/skills/impeccable/scripts/bin`. On a new machine re-run `npx impeccable install` (or `impeccable update`) to fetch it.
 - Verified: SKILL.md frontmatter parses (name impeccable, version 4.9.1); engine `--version` prints 4.9.1; `chezmoi status` clean for these paths.
+
+## 2027-01-01 -- New skill: bucket-list
+
+### Problem
+Rai (ring, 12:39) wants one list of social ideas that Navi and Malfoy both add to and look at.
+
+### Solution/Fix
+Skill dot_claude/skills/bucket-list, note ~/notes/Bucket List.md. Apply on nimbus and latios.
