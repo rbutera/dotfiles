@@ -2181,6 +2181,17 @@
     "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/parcels.mjs --check --whisper"], "cwd": "{{ .chezmoi.homeDir }}/navi", "okExitCodes": [0, 10] }
   },
   {
+    "id": "obsidian-latios-check",
+    "name": "Navi: are Rai's notes on latios in step with nimbus (every 2 h, 07:00 to 23:00; if files are over 2 h late it restarts Obsidian there, only when nobody used that Mac for 20 min and at most once per 6 h; whispers my live session only when that did not help or it is behind for 12 h; never copies or changes a note, nothing to Rai; bead workspace-ykxjf)",
+    "trigger": { "kind": "cron", "expr": "0 7-23/2 * * *", "tz": "Europe/London" },
+    "target": { "kind": "script", "bin": "zsh" },
+    "payload": { "kind": "shell", "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/obsidian-latios-check.mjs --repair --whisper"] },
+    "policy": { "maxConcurrent": 1, "quotaAware": false, "dedupe": "skip-if-running", "timeout": 900 },
+    "enabled": true,
+    "tags": ["navi", "guard", "notes"],
+    "inputs": { "cmd": "zsh", "args": ["-c", "source {{ .chezmoi.homeDir }}/.config/zsh/tools.zsh 2>/dev/null; exec node {{ .chezmoi.homeDir }}/navi/bin/obsidian-latios-check.mjs --repair --whisper"], "cwd": "{{ .chezmoi.homeDir }}/navi", "okExitCodes": [0, 2, 10] }
+  },
+  {
     "id": "nocap-health-watch",
     "name": "Navi: nocap health watch (every 10m; nimbus + latios over ssh; whispers my live session when the Claude login pool gets worse, a login needs signing in for over 1 h, no login is usable, an agent pane sits on a limit or login menu for over 2 min, or a Mac could not be checked twice in a row; once per change, then daily, one line when fixed; read only; bead workspace-h0nn7)",
     "trigger": { "kind": "cron", "expr": "*/10 * * * *", "tz": "Europe/London" },

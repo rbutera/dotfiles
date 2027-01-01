@@ -835,3 +835,11 @@ Added to `inprocessJobs`: parcels-check, agent-memory-backup, fluxer-prune, bztr
 
 ### Rollback
 Remove those ten ids from `inprocessJobs`, `chezmoi apply ~/.config/impulse/config.json`, restart com.rai.impulse-worker, expect `resumed 10`.
+
+## 2027-01-01 -- obsidian-latios-check job (workspace-ykxjf)
+
+### Problem
+Obsidian on latios stopped syncing ~/notes on 29 Dec about 22:10 and nobody noticed until 1 Jan 12:45. Rai reads his notes there.
+
+### Solution/Fix
+New Impulse job `obsidian-latios-check`, every 2 h 07:00 to 23:00 London (`0 7-23/2 * * *`), runs `~/navi/bin/obsidian-latios-check.mjs --repair --whisper`. It compares the vault by content hash and restarts Obsidian on latios when files are over 2 h late and the Mac is idle. Exits 0, 2 (could not check) and 10 (behind) count as good runs, because the script whispers by itself. Applied only `~/.config/impulse/jobs.json`. It is not in `inprocessJobs`, so it runs on Hatchet until it is listed there.
