@@ -1,3 +1,11 @@
+## 2027-01-02 -- ten more jobs to the in-process scheduler (bead workspace-cwx69)
+
+### Problem
+42 enabled jobs were still run by Hatchet, which is being retired batch by batch.
+
+### Fix
+Added to `inprocessJobs`: `due-bead-whisper`, `ark-hop-fence-watch`, `agents-nightly-renew`, `obsidian-latios-check`, `todoist-stale-review`, `dream-sources-seed` and the four weekly chronicler jobs. 64 ids listed, 63 enabled. Why the rest of batch B stayed: vault note "Impulse In-Process Scheduler", section "2 Jan 2027". Undo: take these ten off the end of the list, apply `~/.config/impulse/config.json`, restart `com.rai.impulse-worker`.
+
 ## 2026-12-29 -- fluxer-prune job (bead workspace-nxlgp)
 
 ### Problem
